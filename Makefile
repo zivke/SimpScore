@@ -1,7 +1,8 @@
 # SimpScore build helpers.
 #
-# Everything assumes the devcontainer: the Connect IQ SDK, simulator and
-# developer key are already on PATH / in ~/.ciq. See .devcontainer/README.md.
+# Everything assumes the devcontainer: the Connect IQ SDK and simulator are on
+# PATH, a throwaway development key is in ~/.ciq. See
+# https://github.com/zivke/devcontainers.
 # Override any variable on the command line, e.g. `make build DEVICE=fenix7`.
 
 DEVICE      ?= instinct2
@@ -16,7 +17,7 @@ SDK_MANAGER ?= connect-iq-sdk-manager
 
 PRG          := $(BIN)/$(APP).prg
 TEST_PRG     := $(BIN)/$(APP)-test.prg
-IQ           := $(APP).iq
+IQ           := $(APP)-devkey.iq
 CONNECTIQ_LOG := /tmp/$(APP)-connectiq.log
 
 .DEFAULT_GOAL := build
@@ -66,7 +67,9 @@ test: sim | $(BIN)
 	echo "$$out"; \
 	echo "$$out" | grep -q '^PASSED' || { echo ">> tests did not pass"; exit 1; }
 
-## package: build the store .iq (run `make all-devices` first)
+## package: check that the store build compiles for every device (run `make all-devices` first)
+# Signed with the development key, so the store rejects it. The real one is
+# built on the host from the release tag, with ciq-package (zivke/dotfiles).
 package:
 	monkeyc -e -f $(JUNGLE) -o $(IQ) -y $(KEY) -w -r -l $(TYPECHECK)
 

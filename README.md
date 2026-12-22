@@ -27,8 +27,8 @@ See **[MANUAL.md](MANUAL.md)** for the full user guide.
 
 ## Build & run
 
-The [devcontainer](.devcontainer/README.md) has the SDK, simulator and signing
-key set up already — don't install them. All commands go through the `Makefile`:
+The [devcontainer](https://github.com/zivke/devcontainers) has the SDK, simulator and a
+development key set up already — don't install them. All commands go through the `Makefile`:
 
 ```sh
 make build        # compile a debug .prg for $(DEVICE) (default: instinct2)
