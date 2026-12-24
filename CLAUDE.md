@@ -23,8 +23,9 @@ two sides, **home** and **away**, for sports or simple games:
 
 ## Build & run
 
-SDK, simulator, and signing key are already installed in the devcontainer.
-Never install or regenerate them. Everything goes through the `Makefile`
+SDK, simulator, and a throwaway development key are already installed in the
+devcontainer. Never install or regenerate them. The store key is deliberately
+not there: never bring it in, and never ask for it. Everything goes through the `Makefile`
 (`make help` lists targets); `DEVICE` defaults to `instinct2`.
 
 - `make build` — debug `.prg`; `make release` strips debug info.
@@ -33,7 +34,8 @@ Never install or regenerate them. Everything goes through the `Makefile`
 - `make test` — compiles `monkey-test.jungle` (`source` + `source-test`, `-t`)
   and runs the unit tests in the simulator. `monkeydo -t` exits non-zero even
   on success, so the target keys pass/fail off the runner's `PASSED` line.
-- `make package` — store `.iq`; needs `make all-devices` first.
+- `make package` — checks that the store build compiles for every device; needs
+  `make all-devices` first. The user builds the real `.iq` on the host.
 - Underneath, a build is just
   `monkeyc -f monkey.jungle -o bin/SimpScore.prg -y ~/.ciq/developer_key.der -d instinct2 -w -l 3`.
 - Type checking is **Strict** (`monkeyC.typeCheckLevel`, and `-l 3` /
@@ -41,7 +43,8 @@ Never install or regenerate them. Everything goes through the `Makefile`
   parameter and return, matching the existing code. Constructors are the
   exception — `monkeyc` rejects a return annotation on `initialize()`.
 
-`.devcontainer/README.md` covers one-time SDK setup (`connect-iq-sdk-manager …`).
+The container is shared by all Garmin projects: https://github.com/zivke/devcontainers
+(also covers the one-time SDK setup).
 
 ## Architecture
 
