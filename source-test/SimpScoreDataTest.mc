@@ -120,11 +120,7 @@ function winAtIsConfigurable(logger as Test.Logger) as Boolean {
 (:test)
 function freshDataHasDefaultSettings(logger as Test.Logger) as Boolean {
   var data = new SimpScoreData();
-  return (
-    data.getWinAt() == 7 &&
-    data.getWinBy2() == true &&
-    data.getCountDown() == false
-  );
+  return data.getWinAt() == 7 && data.getWinBy2() && !data.getCountDown();
 }
 
 (:test)
@@ -134,7 +130,7 @@ function resetPreservesSettings(logger as Test.Logger) as Boolean {
   data.setWinBy2(false);
   data.addHomePoint();
   data.reset();
-  return data.getWinAt() == 11 && data.getWinBy2() == false;
+  return data.getWinAt() == 11 && !data.getWinBy2();
 }
 
 (:test)
@@ -413,7 +409,7 @@ function persistRoundTripsCountDown(logger as Test.Logger) as Boolean {
 
   var b = new SimpScoreData();
   b.restore();
-  var ok = b.getCountDown() == true;
+  var ok = b.getCountDown();
 
   clearPersisted();
   return ok;
@@ -428,7 +424,7 @@ function persistRoundTripsWinByTwo(logger as Test.Logger) as Boolean {
 
   var b = new SimpScoreData();
   b.restore();
-  var ok = b.getWinBy2() == false;
+  var ok = !b.getWinBy2();
 
   clearPersisted();
   return ok;
@@ -465,7 +461,7 @@ function restoreOnEmptyStorageKeepsDefaults(logger as Test.Logger) as Boolean {
     data.getHomeScore() == 0 &&
     data.getAwayScore() == 0 &&
     data.getWinAt() == 7 &&
-    data.getWinBy2() == true;
+    data.getWinBy2();
   data.undoLastAction(); // no restored history -> must not underflow
   return ok && data.getHomeScore() == 0;
 }

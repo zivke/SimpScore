@@ -108,7 +108,7 @@ class SimpScoreView extends WatchUi.View {
     var now = System.getClockTime();
     var hour = now.hour;
     if (!System.getDeviceSettings().is24Hour) {
-      hour = hour % 12;
+      hour %= 12;
       if (hour == 0) {
         hour = 12;
       }
