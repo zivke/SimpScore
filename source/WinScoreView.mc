@@ -28,10 +28,10 @@ function isTouchScreen() as Boolean {
 function okButtonBounds() as Array<Number> {
   var width = System.getDeviceSettings().screenWidth;
   var height = System.getDeviceSettings().screenHeight;
-  var buttonWidth = width * 44 / 100;
-  var buttonHeight = height * 14 / 100;
+  var buttonWidth = (width * 44) / 100;
+  var buttonHeight = (height * 14) / 100;
   var x0 = (width - buttonWidth) / 2;
-  var y0 = height * 80 / 100;
+  var y0 = (height * 80) / 100;
   return [x0, y0, x0 + buttonWidth, y0 + buttonHeight];
 }
 
@@ -49,7 +49,7 @@ class WinScoreView extends WatchUi.View {
 
   function initialize(current as Number?, countDown as Boolean) {
     View.initialize();
-    var value = (current == null) ? 0 : current;
+    var value = current == null ? 0 : current;
     self._tens = value / 10;
     self._ones = value % 10;
     self._countDown = countDown;
@@ -70,13 +70,17 @@ class WinScoreView extends WatchUi.View {
   // setClockHandPosition is API 3.3.0 and non-hybrid devices don't have it.
   function onShow() as Void {
     if (self has :setClockHandPosition) {
-      setClockHandPosition({ :clockState => WatchUi.ANALOG_CLOCK_STATE_RESTING });
+      setClockHandPosition({
+        :clockState => WatchUi.ANALOG_CLOCK_STATE_RESTING,
+      });
     }
   }
 
   function onHide() as Void {
     if (self has :setClockHandPosition) {
-      setClockHandPosition({ :clockState => WatchUi.ANALOG_CLOCK_STATE_SYSTEM_TIME });
+      setClockHandPosition({
+        :clockState => WatchUi.ANALOG_CLOCK_STATE_SYSTEM_TIME,
+      });
     }
   }
 
@@ -122,7 +126,7 @@ class WinScoreView extends WatchUi.View {
     if (centreTitles()) {
       dc.drawText(
         width / 2,
-        height * 12 / 100,
+        (height * 12) / 100,
         Graphics.FONT_TINY,
         winScoreMenuLabel(_countDown),
         Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
@@ -134,8 +138,8 @@ class WinScoreView extends WatchUi.View {
       // the centred title too: on the semi-octagon watches it read as too
       // close to the top edge.
       dc.drawText(
-        titleInset() + width * 4 / 100,
-        height * 18 / 100,
+        titleInset() + (width * 4) / 100,
+        (height * 18) / 100,
         Graphics.FONT_TINY,
         winScoreMenuLabel(_countDown),
         Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
@@ -154,7 +158,8 @@ class WinScoreView extends WatchUi.View {
     // centred number, so push the number down below it here instead. Same
     // `has`-check as onShow/onHide: only devices with real analog hands
     // implement setClockHandPosition at all.
-    var textY = (self has :setClockHandPosition) ? height * 68 / 100 : height / 2;
+    var textY =
+      self has :setClockHandPosition ? (height * 68) / 100 : height / 2;
     dc.drawText(
       width / 2,
       textY,
@@ -168,24 +173,30 @@ class WinScoreView extends WatchUi.View {
     // the right half.
     var textX = (width - textWidth) / 2;
     var digitWidth = textWidth / 2;
-    var centerX = _focusOnes ? textX + digitWidth + digitWidth / 2 : textX + digitWidth / 2;
+    var centerX = _focusOnes
+      ? textX + digitWidth + digitWidth / 2
+      : textX + digitWidth / 2;
     var textTop = textY - textDims[1] / 2;
     var textBottom = textY + textDims[1] / 2;
-    var gap = height * 2 / 100;
-    var arrowHeight = height * 5 / 100;
-    var arrowHalfWidth = digitWidth * 15 / 100;
+    var gap = (height * 2) / 100;
+    var arrowHeight = (height * 5) / 100;
+    var arrowHalfWidth = (digitWidth * 15) / 100;
 
     dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-    dc.fillPolygon([
-      [centerX, textTop - gap - arrowHeight],
-      [centerX - arrowHalfWidth, textTop - gap],
-      [centerX + arrowHalfWidth, textTop - gap],
-    ] as Array<Graphics.Point2D>);
-    dc.fillPolygon([
-      [centerX, textBottom + gap + arrowHeight],
-      [centerX - arrowHalfWidth, textBottom + gap],
-      [centerX + arrowHalfWidth, textBottom + gap],
-    ] as Array<Graphics.Point2D>);
+    dc.fillPolygon(
+      [
+        [centerX, textTop - gap - arrowHeight],
+        [centerX - arrowHalfWidth, textTop - gap],
+        [centerX + arrowHalfWidth, textTop - gap],
+      ] as Array<Graphics.Point2D>
+    );
+    dc.fillPolygon(
+      [
+        [centerX, textBottom + gap + arrowHeight],
+        [centerX - arrowHalfWidth, textBottom + gap],
+        [centerX + arrowHalfWidth, textBottom + gap],
+      ] as Array<Graphics.Point2D>
+    );
 
     // Touchscreen devices have no physical select button, so add an
     // on-screen OK button that does the same thing as one (see onTap in

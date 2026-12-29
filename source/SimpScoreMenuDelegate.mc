@@ -39,13 +39,15 @@ function centreTitles() as Boolean {
 // Left inset for WinScoreView's title on Instinct: 6% of the screen width,
 // so the text sits just off the edge rather than flush against it.
 function titleInset() as Number {
-  return System.getDeviceSettings().screenWidth * 6 / 100;
+  return (System.getDeviceSettings().screenWidth * 6) / 100;
 }
 
 // "Win Score" reaches a target; "Start At" is the number a Count Down game
 // starts from and falls away from. Shared with WinScoreView's own title.
 function winScoreMenuLabel(countDown as Boolean) as String {
-  return menuString(countDown ? Rez.Strings.menu_start_at : Rez.Strings.menu_win_score);
+  return menuString(
+    countDown ? Rez.Strings.menu_start_at : Rez.Strings.menu_win_score
+  );
 }
 
 function winScoreSubLabel(winAt as Number?) as String {
@@ -62,7 +64,7 @@ function winScoreSubLabel(winAt as Number?) as String {
 // `has`-guarded: getSubscreen() is API 3.2.7, this app's minApiLevel is
 // 3.2.0.
 function hasSubscreen() as Boolean {
-  return (WatchUi has :getSubscreen) && (WatchUi.getSubscreen() != null);
+  return WatchUi has :getSubscreen && WatchUi.getSubscreen() != null;
 }
 
 function buildMainMenu(data as SimpScoreData) as WatchUi.Menu2 {
@@ -74,9 +76,17 @@ function buildMainMenu(data as SimpScoreData) as WatchUi.Menu2 {
 
   var menu = hasSubscreen()
     ? new WatchUi.Menu2({ :title => title })
-    : new WatchUi.Menu2({ :title => title, :icon => Rez.Drawables.LauncherIcon });
+    : new WatchUi.Menu2({
+        :title => title,
+        :icon => Rez.Drawables.LauncherIcon,
+      });
   menu.addItem(
-    new WatchUi.MenuItem(menuString(Rez.Strings.menu_new_game), null, :new_game, null)
+    new WatchUi.MenuItem(
+      menuString(Rez.Strings.menu_new_game),
+      null,
+      :new_game,
+      null
+    )
   );
   menu.addItem(
     new WatchUi.MenuItem(

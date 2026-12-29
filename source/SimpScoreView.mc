@@ -39,7 +39,9 @@ class SimpScoreView extends WatchUi.View {
     // with `has`: setClockHandPosition is API 3.3.0, this app's minimum is
     // 3.2.0, and non-hybrid devices don't have it at all.
     if (self has :setClockHandPosition) {
-      setClockHandPosition({ :clockState => WatchUi.ANALOG_CLOCK_STATE_RESTING });
+      setClockHandPosition({
+        :clockState => WatchUi.ANALOG_CLOCK_STATE_RESTING,
+      });
     }
   }
 
@@ -59,9 +61,13 @@ class SimpScoreView extends WatchUi.View {
     // circle instead and has no such label, so the lookup is null there).
     var winScoreTextLabel = View.findDrawableById("WinScoreTextLabel") as Text?;
     if (winScoreTextLabel != null) {
-      winScoreTextLabel.setText(WatchUi.loadResource(
-        _data.getCountDown() ? Rez.Strings.label_start_at_target : Rez.Strings.label_win_target
-      ) as String);
+      winScoreTextLabel.setText(
+        WatchUi.loadResource(
+          _data.getCountDown()
+            ? Rez.Strings.label_start_at_target
+            : Rez.Strings.label_win_target
+        ) as String
+      );
     }
 
     // Set the score to win value
@@ -108,7 +114,10 @@ class SimpScoreView extends WatchUi.View {
       }
       return Lang.format("$1$:$2$", [hour, now.min.format("%02d")]);
     }
-    return Lang.format("$1$:$2$", [hour.format("%02d"), now.min.format("%02d")]);
+    return Lang.format("$1$:$2$", [
+      hour.format("%02d"),
+      now.min.format("%02d"),
+    ]);
   }
 
   function onHide() as Void {
@@ -118,7 +127,9 @@ class SimpScoreView extends WatchUi.View {
     }
 
     if (self has :setClockHandPosition) {
-      setClockHandPosition({ :clockState => WatchUi.ANALOG_CLOCK_STATE_SYSTEM_TIME });
+      setClockHandPosition({
+        :clockState => WatchUi.ANALOG_CLOCK_STATE_SYSTEM_TIME,
+      });
     }
   }
 }

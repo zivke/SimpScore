@@ -63,8 +63,10 @@ class WinScoreDelegate extends WatchUi.BehaviorDelegate {
     var coords = clickEvent.getCoordinates();
     var bounds = okButtonBounds();
     if (
-      coords[0] >= bounds[0] && coords[0] <= bounds[2] &&
-      coords[1] >= bounds[1] && coords[1] <= bounds[3]
+      coords[0] >= bounds[0] &&
+      coords[0] <= bounds[2] &&
+      coords[1] >= bounds[1] &&
+      coords[1] <= bounds[3]
     ) {
       return onSelect();
     }

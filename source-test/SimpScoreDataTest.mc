@@ -18,9 +18,9 @@ function pointsGoToTheRightSide(logger as Test.Logger) as Boolean {
 (:test)
 function undoIsLastInFirstOut(logger as Test.Logger) as Boolean {
   var data = new SimpScoreData();
-  data.addHomePoint();   // 1-0
-  data.addAwayPoint();   // 1-1
-  data.addAwayPoint();   // 1-2
+  data.addHomePoint(); // 1-0
+  data.addAwayPoint(); // 1-1
+  data.addAwayPoint(); // 1-2
   data.undoLastAction(); // 1-1
   data.undoLastAction(); // 1-0
   return data.getHomeScore() == 1 && data.getAwayScore() == 0;
@@ -40,12 +40,20 @@ function winNeedsTwoPointMargin(logger as Test.Logger) as Boolean {
   // Alternate up to 5-4 without ever passing through a win state.
   var toHome = [true, false, true, false, true, false, true, false, true];
   for (var i = 0; i < toHome.size(); i++) {
-    if (toHome[i]) { data.addHomePoint(); } else { data.addAwayPoint(); }
+    if (toHome[i]) {
+      data.addHomePoint();
+    } else {
+      data.addAwayPoint();
+    }
   }
-  if (data.getHomeScore() != 5 || data.getAwayScore() != 4) { return false; }
-  if (data.checkWin()) { return false; } // 5-4 is not a win
-  data.addHomePoint();                    // 6-4
-  return data.checkWin();                 // now it is
+  if (data.getHomeScore() != 5 || data.getAwayScore() != 4) {
+    return false;
+  }
+  if (data.checkWin()) {
+    return false;
+  } // 5-4 is not a win
+  data.addHomePoint(); // 6-4
+  return data.checkWin(); // now it is
 }
 
 (:test)
@@ -60,16 +68,32 @@ function pointsAreIgnoredAfterWin(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function mutatorsReportWhetherTheyChangedAnything(logger as Test.Logger) as Boolean {
+function mutatorsReportWhetherTheyChangedAnything(
+  logger as Test.Logger
+) as Boolean {
   var data = new SimpScoreData();
   data.setWinAt(2);
-  if (!data.addHomePoint()) { return false; } // 1-0, scored
-  if (!data.addHomePoint()) { return false; } // 2-0, scored -> won
-  if (data.addHomePoint()) { return false; }  // ignored after win
-  if (data.addAwayPoint()) { return false; }  // ignored after win
-  if (!data.undoLastAction()) { return false; } // 1-0, undid a point
-  if (!data.undoLastAction()) { return false; } // 0-0, undid a point
-  if (data.undoLastAction()) { return false; }  // history empty
+  if (!data.addHomePoint()) {
+    return false;
+  } // 1-0, scored
+  if (!data.addHomePoint()) {
+    return false;
+  } // 2-0, scored -> won
+  if (data.addHomePoint()) {
+    return false;
+  } // ignored after win
+  if (data.addAwayPoint()) {
+    return false;
+  } // ignored after win
+  if (!data.undoLastAction()) {
+    return false;
+  } // 1-0, undid a point
+  if (!data.undoLastAction()) {
+    return false;
+  } // 0-0, undid a point
+  if (data.undoLastAction()) {
+    return false;
+  } // history empty
   return true;
 }
 
@@ -79,7 +103,9 @@ function resetClearsScoreAndHistory(logger as Test.Logger) as Boolean {
   data.addHomePoint();
   data.addAwayPoint();
   data.reset();
-  if (data.getHomeScore() != 0 || data.getAwayScore() != 0) { return false; }
+  if (data.getHomeScore() != 0 || data.getAwayScore() != 0) {
+    return false;
+  }
   data.undoLastAction(); // history was cleared -> must not underflow
   return data.getHomeScore() == 0 && data.getAwayScore() == 0;
 }
@@ -94,7 +120,11 @@ function winAtIsConfigurable(logger as Test.Logger) as Boolean {
 (:test)
 function freshDataHasDefaultSettings(logger as Test.Logger) as Boolean {
   var data = new SimpScoreData();
-  return data.getWinAt() == 7 && data.getWinBy2() == true && data.getCountDown() == false;
+  return (
+    data.getWinAt() == 7 &&
+    data.getWinBy2() == true &&
+    data.getCountDown() == false
+  );
 }
 
 (:test)
@@ -115,7 +145,9 @@ function undoReopensScoringAfterWin(logger as Test.Logger) as Boolean {
   data.addHomePoint(); // 2-0 -> won
   data.addHomePoint(); // ignored
   data.undoLastAction(); // 1-0, game no longer won
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.addHomePoint(); // 2-0 again
   return data.getHomeScore() == 2 && data.checkWin();
 }
@@ -127,15 +159,27 @@ function deucePlayContinuesBeyondWinScore(logger as Test.Logger) as Boolean {
   // 4-4, never passing through a win state.
   var toHome = [true, false, true, false, true, false, true, false];
   for (var i = 0; i < toHome.size(); i++) {
-    if (toHome[i]) { data.addHomePoint(); } else { data.addAwayPoint(); }
+    if (toHome[i]) {
+      data.addHomePoint();
+    } else {
+      data.addAwayPoint();
+    }
   }
-  if (data.getHomeScore() != 4 || data.getAwayScore() != 4) { return false; }
+  if (data.getHomeScore() != 4 || data.getAwayScore() != 4) {
+    return false;
+  }
   data.addHomePoint(); // 5-4: reached winAt but no 2-point lead
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.addAwayPoint(); // 5-5: still going
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.addHomePoint(); // 6-5: still no margin
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.addHomePoint(); // 7-5: two clear
   return data.checkWin();
 }
@@ -154,7 +198,9 @@ function winScoreOffNeverWins(logger as Test.Logger) as Boolean {
 function winScoreTogglesOffAndBackOn(logger as Test.Logger) as Boolean {
   var data = new SimpScoreData();
   data.setWinAt(null);
-  if (data.getWinAt() != null) { return false; }
+  if (data.getWinAt() != null) {
+    return false;
+  }
   data.setWinAt(11);
   return data.getWinAt() == 11;
 }
@@ -171,7 +217,11 @@ function clearPersisted() as Void {
 function playToFiveFour(data as SimpScoreData) as Void {
   var toHome = [true, false, true, false, true, false, true, false, true];
   for (var i = 0; i < toHome.size(); i++) {
-    if (toHome[i]) { data.addHomePoint(); } else { data.addAwayPoint(); }
+    if (toHome[i]) {
+      data.addHomePoint();
+    } else {
+      data.addAwayPoint();
+    }
   }
 }
 
@@ -181,7 +231,9 @@ function firstToWinScoreWinsWhenWinByTwoOff(logger as Test.Logger) as Boolean {
   data.setWinAt(5);
   data.setWinBy2(false);
   playToFiveFour(data);
-  return data.getHomeScore() == 5 && data.getAwayScore() == 4 && data.checkWin();
+  return (
+    data.getHomeScore() == 5 && data.getAwayScore() == 4 && data.checkWin()
+  );
 }
 
 (:test)
@@ -190,7 +242,9 @@ function winByTwoOnStillNeedsMargin(logger as Test.Logger) as Boolean {
   data.setWinAt(5);
   data.setWinBy2(true);
   playToFiveFour(data);
-  return data.getHomeScore() == 5 && data.getAwayScore() == 4 && !data.checkWin();
+  return (
+    data.getHomeScore() == 5 && data.getAwayScore() == 4 && !data.checkWin()
+  );
 }
 
 (:test)
@@ -200,21 +254,33 @@ function awaySideAlsoNeedsTwoPointMargin(logger as Test.Logger) as Boolean {
   // Mirror of winNeedsTwoPointMargin, with away leading instead of home.
   var toAway = [true, false, true, false, true, false, true, false, true];
   for (var i = 0; i < toAway.size(); i++) {
-    if (toAway[i]) { data.addAwayPoint(); } else { data.addHomePoint(); }
+    if (toAway[i]) {
+      data.addAwayPoint();
+    } else {
+      data.addHomePoint();
+    }
   }
-  if (data.getAwayScore() != 5 || data.getHomeScore() != 4) { return false; }
-  if (data.checkWin()) { return false; } // 4-5 is not a win
-  data.addAwayPoint();                    // 4-6
-  return data.checkWin();                 // now it is
+  if (data.getAwayScore() != 5 || data.getHomeScore() != 4) {
+    return false;
+  }
+  if (data.checkWin()) {
+    return false;
+  } // 4-5 is not a win
+  data.addAwayPoint(); // 4-6
+  return data.checkWin(); // now it is
 }
 
 (:test)
-function winByTwoToggleMidGameCanWinImmediately(logger as Test.Logger) as Boolean {
+function winByTwoToggleMidGameCanWinImmediately(
+  logger as Test.Logger
+) as Boolean {
   var data = new SimpScoreData();
   data.setWinAt(5);
   data.setWinBy2(true);
   playToFiveFour(data); // 5-4, no margin yet
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.setWinBy2(false); // rule relaxed mid-game -> 5-4 is now a win
   return data.checkWin();
 }
@@ -225,7 +291,9 @@ function winAtChangeMidGameReopensWonGame(logger as Test.Logger) as Boolean {
   data.setWinAt(2);
   data.addHomePoint();
   data.addHomePoint(); // 2-0 -> won
-  if (!data.checkWin()) { return false; }
+  if (!data.checkWin()) {
+    return false;
+  }
   data.setWinAt(5); // target raised -> game reopens
   return !data.checkWin();
 }
@@ -237,7 +305,9 @@ function winAtChangeMidGameCanInstantlyWin(logger as Test.Logger) as Boolean {
   for (var i = 0; i < 5; i++) {
     data.addHomePoint(); // 5-0
   }
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.setWinAt(5); // already past the lowered target, with margin
   return data.checkWin();
 }
@@ -264,13 +334,17 @@ function countDownPointsSubtract(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function countDownWinsTheInstantEitherSideHitsZero(logger as Test.Logger) as Boolean {
+function countDownWinsTheInstantEitherSideHitsZero(
+  logger as Test.Logger
+) as Boolean {
   var data = new SimpScoreData();
   data.setWinAt(2);
   data.setCountDown(true);
   data.reset(); // 2-2
   data.addHomePoint(); // 1-2
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.addHomePoint(); // 0-2
   return data.checkWin();
 }
@@ -287,13 +361,17 @@ function countDownIgnoresWinByTwo(logger as Test.Logger) as Boolean {
   data.setCountDown(true);
   data.reset(); // 2-2
   data.addHomePoint(); // 1-2
-  if (data.checkWin()) { return false; }
+  if (data.checkWin()) {
+    return false;
+  }
   data.addHomePoint(); // 0-2
   return data.checkWin();
 }
 
 (:test)
-function countDownPointsIgnoredAfterWinAndScoreNeverNegative(logger as Test.Logger) as Boolean {
+function countDownPointsIgnoredAfterWinAndScoreNeverNegative(
+  logger as Test.Logger
+) as Boolean {
   var data = new SimpScoreData();
   data.setWinAt(1);
   data.setCountDown(true);
@@ -357,7 +435,9 @@ function persistRoundTripsWinByTwo(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function persistRestoresScoreHistoryAndWinScore(logger as Test.Logger) as Boolean {
+function persistRestoresScoreHistoryAndWinScore(
+  logger as Test.Logger
+) as Boolean {
   clearPersisted();
   var a = new SimpScoreData();
   a.setWinAt(15);

@@ -51,7 +51,7 @@ class SimpScoreData {
   // field initializers, so it sees whatever settings the user last set,
   // same as _winAt/_winBy2 already relied on surviving reset().
   private function startingScore() as Number {
-    return (_countDown && _winAt != null) ? (_winAt as Number) : 0;
+    return _countDown && _winAt != null ? _winAt as Number : 0;
   }
 
   // Persistence. Deliberately not called by this class's own mutators: only
@@ -93,7 +93,7 @@ class SimpScoreData {
 
     var winAt = Storage.getValue(STORAGE_WIN_AT);
     if (winAt instanceof Number) {
-      _winAt = (winAt == 0) ? null : winAt;
+      _winAt = winAt == 0 ? null : winAt;
     }
 
     var winBy2 = Storage.getValue(STORAGE_WIN_BY_2);
@@ -147,7 +147,7 @@ class SimpScoreData {
       return false;
     }
 
-    self._homeScore += (_countDown ? -1 : 1);
+    self._homeScore += _countDown ? -1 : 1;
     self._actions.add(HOME_POINT);
     return true;
   }
@@ -157,7 +157,7 @@ class SimpScoreData {
       return false;
     }
 
-    self._awayScore += (_countDown ? -1 : 1);
+    self._awayScore += _countDown ? -1 : 1;
     self._actions.add(AWAY_POINT);
     return true;
   }
