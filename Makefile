@@ -15,13 +15,15 @@ BIN         ?= bin
 
 SDK_MANAGER ?= connect-iq-sdk-manager
 
+MC_SRC := 'source*/**/*.mc'
+
 PRG          := $(BIN)/$(APP).prg
 TEST_PRG     := $(BIN)/$(APP)-test.prg
 IQ           := $(APP)-devkey.iq
 CONNECTIQ_LOG := /tmp/$(APP)-connectiq.log
 
 .DEFAULT_GOAL := build
-.PHONY: build release run sim test package dev-device all-devices sdk-link clean help
+.PHONY: build release run sim test format lint check package dev-device all-devices sdk-link clean help
 
 ## build: compile a debug .prg for $(DEVICE)
 build: | $(BIN)
@@ -66,6 +68,18 @@ test: sim | $(BIN)
 	done; \
 	echo "$$out"; \
 	echo "$$out" | grep -q '^PASSED' || { echo ">> tests did not pass"; exit 1; }
+
+## format: format the Monkey C code
+format:
+	prettier --write $(MC_SRC)
+
+## lint: check the layout and run the linter; changes nothing
+lint:
+	prettier --check $(MC_SRC)
+	rafiki lint source source-test
+
+## check: everything that runs without the simulator (lint and build)
+check: lint build
 
 ## package: check that the store build compiles for every device (run `make all-devices` first)
 # Signed with the development key, so the store rejects it. The real one is

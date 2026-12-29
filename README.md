@@ -35,6 +35,8 @@ make build        # compile a debug .prg for $(DEVICE) (default: instinct2)
 make sim          # start the simulator (no-op if already running)
 make run          # build, then push and run on the simulator
 make test         # build and run the unit tests in the simulator
+make check        # check the formatting, run the linter and build
+make format       # format the code
 make release      # debug info stripped
 make clean        # remove build output
 make help         # list every target

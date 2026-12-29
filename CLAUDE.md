@@ -34,6 +34,11 @@ not there: never bring it in, and never ask for it. Everything goes through the 
 - `make test` — compiles `monkey-test.jungle` (`source` + `source-test`, `-t`)
   and runs the unit tests in the simulator. `monkeydo -t` exits non-zero even
   on success, so the target keys pass/fail off the runner's `PASSED` line.
+- `make format` — formats the code with Prettier; `make lint` checks the layout
+  and runs `rafiki lint`. `rafiki lint --fix source source-test` applies its
+  safe fixes; run `make format` after it.
+- `make check` — `lint` and `build`, everything that needs no simulator. Run it
+  before showing work.
 - `make package` — checks that the store build compiles for every device; needs
   `make all-devices` first. The user builds the real `.iq` on the host.
 - Underneath, a build is just
@@ -185,7 +190,7 @@ below).
 
 - User-visible text goes in `resources/strings/strings.xml`, never inline.
 - Keep parameters and returns annotated (Strict type checking).
-- Two-space indent (`.editorconfig`).
+- Two-space indent (`.editorconfig`); Prettier does the layout.
 - Update `changelog.md` (Keep a Changelog, everything under Unreleased until
   the first store release) for any user-visible change; update `README.md`'s
   supported-devices list when products change.
